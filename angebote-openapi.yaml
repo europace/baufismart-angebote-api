@@ -7,7 +7,7 @@ info:
   description: Ein Service um eine Ergebnisliste mit Finanzierungsvorschlägen zu ermitteln
   termsOfService: https://docs.api.europace.de/nutzungsbedingungen/
   title: Angebote API
-  version: 3.1.7
+  version: 3.1.8
 externalDocs:
   url: https://docs.api.europace.de/baufinanzierung/angebote/angebote-api/
 servers:
@@ -4451,6 +4451,9 @@ components:
             - LBS_MUSTER_IMMO_FIN_10V1
             - LBS_MUSTER_IMMO_FIN_15V2
             - LBS_MUSTER_IMMO_MOD_FLEX
+            - LBS_MUSTER_VORANKOMMER_3_5
+            - LBS_MUSTER_VORANKOMMER_5
+            - LBS_MUSTER_VORANKOMMER_6
             - LBS_NORDWEST_TRAUMSTART_YOUNG
             - LBS_NORDWEST_WT_FIN_10_V1_2024
             - LBS_NORDWEST_WT_FIN_10_V2_2024
@@ -7318,6 +7321,16 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Meldung"
+        objektwertValidiertStatus:
+          type: string
+          description: |-
+            Objektwert-Validierungsstatus des Angebots wie in der BaufiSmart-Ergebnisliste.
+            VALDIERT: BaufiSmart weist das Angebot als objektwertvalidiert aus, d.h. es gibt mindestens eine Objektbewertung und alle Objektbewertungen haben eine Immobilien-ID, einen Marktwert, die Quelle "Value" und eine Quellenreferenz.
+            KEINE_INFO: BaufiSmart weist keine Validierung aus; das bedeutet nicht zwingend, dass eine Bewertung ungültig ist.
+            Fehlt bei älteren Angeboten ohne Objektbewertungen.
+          enum:
+          - VALDIERT
+          - KEINE_INFO
         produktAnbieter:
           $ref: "#/components/schemas/ProduktAnbieter"
         produktFeatures:
@@ -7398,6 +7411,16 @@ components:
           - MACHBAR
           - UNTER_VORBEHALT
           - NICHT_MACHBAR
+        objektwertValidiertStatus:
+          type: string
+          description: |-
+            Objektwert-Validierungsstatus des Angebots wie in der BaufiSmart-Ergebnisliste.
+            VALDIERT: BaufiSmart weist das Angebot als objektwertvalidiert aus, d.h. es gibt mindestens eine Objektbewertung und alle Objektbewertungen haben eine Immobilien-ID, einen Marktwert, die Quelle "Value" und eine Quellenreferenz.
+            KEINE_INFO: BaufiSmart weist keine Validierung aus; das bedeutet nicht zwingend, dass eine Bewertung ungültig ist.
+            Fehlt bei älteren Angeboten ohne Objektbewertungen.
+          enum:
+          - VALDIERT
+          - KEINE_INFO
         produktAnbieter:
           $ref: "#/components/schemas/ProduktAnbieter"
         produktFeatures:
